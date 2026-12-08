@@ -1,0 +1,56 @@
+{
+  "id": "da-full",
+  "branch": "DA",
+  "durationMinutes": 180,
+  "ga": {
+    "oneMark": 5,
+    "twoMark": 5
+  },
+  "subjects": [
+    {
+      "subject": "ps",
+      "oneMark": 4,
+      "twoMark": 5
+    },
+    {
+      "subject": "la",
+      "oneMark": 2,
+      "twoMark": 4
+    },
+    {
+      "subject": "co",
+      "oneMark": 2,
+      "twoMark": 2
+    },
+    {
+      "subject": "dsa",
+      "oneMark": 4,
+      "twoMark": 4
+    },
+    {
+      "subject": "dbw",
+      "oneMark": 2,
+      "twoMark": 3
+    },
+    {
+      "subject": "ml",
+      "oneMark": 6,
+      "twoMark": 8
+    },
+    {
+      "subject": "ai",
+      "oneMark": 5,
+      "twoMark": 4
+    }
+  ],
+  "typeMix": {
+    "MCQ": 0.6,
+    "MSQ": 0.15,
+    "NAT": 0.25
+  },
+  "difficultyMix": {
+    "easy": 0.4,
+    "medium": 0.4,
+    "hard": 0.2
+  }
+}

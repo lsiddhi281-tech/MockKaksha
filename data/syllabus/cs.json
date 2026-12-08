@@ -1,0 +1,266 @@
+{
+  "branch": "CS",
+  "name": "Computer Science and Information Technology",
+  "subjects": [
+    {
+      "id": "em",
+      "name": "Engineering Mathematics",
+      "topics": [
+        {
+          "id": "em-dm",
+          "name": "Discrete Mathematics"
+        },
+        {
+          "id": "em-la",
+          "name": "Linear Algebra"
+        },
+        {
+          "id": "em-calc",
+          "name": "Calculus"
+        },
+        {
+          "id": "em-prob",
+          "name": "Probability and Statistics"
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "name": "Digital Logic",
+      "topics": [
+        {
+          "id": "dl-bool",
+          "name": "Boolean algebra and minimization"
+        },
+        {
+          "id": "dl-circ",
+          "name": "Combinational and sequential circuits"
+        },
+        {
+          "id": "dl-num",
+          "name": "Number representation and arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "coa",
+      "name": "Computer Organization and Architecture",
+      "topics": [
+        {
+          "id": "coa-isa",
+          "name": "Instruction set and addressing modes"
+        },
+        {
+          "id": "coa-alu",
+          "name": "ALU and control unit design"
+        },
+        {
+          "id": "coa-mem",
+          "name": "Memory interfacing, hierarchy and cache"
+        },
+        {
+          "id": "coa-io",
+          "name": "I/O interface (interrupt and DMA)"
+        },
+        {
+          "id": "coa-pipe",
+          "name": "Instruction pipelining and hazards"
+        }
+      ]
+    },
+    {
+      "id": "pds",
+      "name": "Programming and Data Structures",
+      "topics": [
+        {
+          "id": "pds-c",
+          "name": "Programming in C"
+        },
+        {
+          "id": "pds-rec",
+          "name": "Recursion"
+        },
+        {
+          "id": "pds-lin",
+          "name": "Arrays, stacks, queues and linked lists"
+        },
+        {
+          "id": "pds-tree",
+          "name": "Trees, binary search trees and binary heaps"
+        },
+        {
+          "id": "pds-graph",
+          "name": "Graphs"
+        }
+      ]
+    },
+    {
+      "id": "algo",
+      "name": "Algorithms",
+      "topics": [
+        {
+          "id": "algo-ss",
+          "name": "Searching, sorting and hashing"
+        },
+        {
+          "id": "algo-asym",
+          "name": "Asymptotic time and space complexity"
+        },
+        {
+          "id": "algo-tech",
+          "name": "Greedy, dynamic programming and divide-and-conquer"
+        },
+        {
+          "id": "algo-graph",
+          "name": "Graph traversals, minimum spanning trees and shortest paths"
+        }
+      ]
+    },
+    {
+      "id": "toc",
+      "name": "Theory of Computation",
+      "topics": [
+        {
+          "id": "toc-fa",
+          "name": "Regular expressions and finite automata"
+        },
+        {
+          "id": "toc-cfg",
+          "name": "Context-free grammars and push-down automata"
+        },
+        {
+          "id": "toc-lang",
+          "name": "Regular and context-free languages, pumping lemma"
+        },
+        {
+          "id": "toc-tm",
+          "name": "Turing machines and undecidability"
+        }
+      ]
+    },
+    {
+      "id": "cd",
+      "name": "Compiler Design",
+      "topics": [
+        {
+          "id": "cd-lex",
+          "name": "Lexical analysis"
+        },
+        {
+          "id": "cd-parse",
+          "name": "Parsing"
+        },
+        {
+          "id": "cd-sdt",
+          "name": "Syntax-directed translation"
+        },
+        {
+          "id": "cd-run",
+          "name": "Runtime environments"
+        },
+        {
+          "id": "cd-icg",
+          "name": "Intermediate code generation"
+        },
+        {
+          "id": "cd-opt",
+          "name": "Local optimisation and data flow analyses"
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "name": "Operating System",
+      "topics": [
+        {
+          "id": "os-sys",
+          "name": "System calls, processes and threads"
+        },
+        {
+          "id": "os-ipc",
+          "name": "Inter-process communication, concurrency and synchronization"
+        },
+        {
+          "id": "os-dead",
+          "name": "Deadlock"
+        },
+        {
+          "id": "os-sched",
+          "name": "CPU and I/O scheduling"
+        },
+        {
+          "id": "os-mem",
+          "name": "Memory management and virtual memory"
+        },
+        {
+          "id": "os-fs",
+          "name": "File systems"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "Databases",
+      "topics": [
+        {
+          "id": "db-er",
+          "name": "ER-model"
+        },
+        {
+          "id": "db-rel",
+          "name": "Relational model: relational algebra and tuple calculus"
+        },
+        {
+          "id": "db-sql",
+          "name": "SQL"
+        },
+        {
+          "id": "db-norm",
+          "name": "Integrity constraints and normal forms"
+        },
+        {
+          "id": "db-index",
+          "name": "File organization and indexing"
+        },
+        {
+          "id": "db-txn",
+          "name": "Transactions and concurrency control"
+        }
+      ]
+    },
+    {
+      "id": "cn",
+      "name": "Computer Networks",
+      "topics": [
+        {
+          "id": "cn-layer",
+          "name": "Principles of layering"
+        },
+        {
+          "id": "cn-switch",
+          "name": "Switching and performance metrics"
+        },
+        {
+          "id": "cn-dll",
+          "name": "Data link layer: error detection, MAC, Ethernet"
+        },
+        {
+          "id": "cn-route",
+          "name": "Distance vector and link state routing"
+        },
+        {
+          "id": "cn-ip",
+          "name": "IPv4: fragmentation, CIDR, NAT"
+        },
+        {
+          "id": "cn-tcp",
+          "name": "TCP flow and congestion control, socket API"
+        },
+        {
+          "id": "cn-app",
+          "name": "DNS and HTTP"
+        }
+      ]
+    }
+  ]
+}

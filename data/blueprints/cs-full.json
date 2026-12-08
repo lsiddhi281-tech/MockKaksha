@@ -1,0 +1,71 @@
+{
+  "id": "cs-full",
+  "branch": "CS",
+  "durationMinutes": 180,
+  "ga": {
+    "oneMark": 5,
+    "twoMark": 5
+  },
+  "subjects": [
+    {
+      "subject": "em",
+      "oneMark": 3,
+      "twoMark": 5
+    },
+    {
+      "subject": "dl",
+      "oneMark": 2,
+      "twoMark": 2
+    },
+    {
+      "subject": "coa",
+      "oneMark": 2,
+      "twoMark": 3
+    },
+    {
+      "subject": "pds",
+      "oneMark": 3,
+      "twoMark": 3
+    },
+    {
+      "subject": "algo",
+      "oneMark": 3,
+      "twoMark": 3
+    },
+    {
+      "subject": "toc",
+      "oneMark": 2,
+      "twoMark": 3
+    },
+    {
+      "subject": "cd",
+      "oneMark": 2,
+      "twoMark": 2
+    },
+    {
+      "subject": "os",
+      "oneMark": 2,
+      "twoMark": 3
+    },
+    {
+      "subject": "db",
+      "oneMark": 3,
+      "twoMark": 3
+    },
+    {
+      "subject": "cn",
+      "oneMark": 3,
+      "twoMark": 3
+    }
+  ],
+  "typeMix": {
+    "MCQ": 0.6,
+    "MSQ": 0.15,
+    "NAT": 0.25
+  },
+  "difficultyMix": {
+    "easy": 0.4,
+    "medium": 0.4,
+    "hard": 0.2
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "branch": "GA",
+  "name": "General Aptitude",
+  "subjects": [
+    {
+      "id": "ga",
+      "name": "General Aptitude",
+      "topics": [
+        {
+          "id": "ga-verbal",
+          "name": "Verbal Aptitude"
+        },
+        {
+          "id": "ga-quant",
+          "name": "Quantitative Aptitude"
+        },
+        {
+          "id": "ga-analytical",
+          "name": "Analytical Aptitude"
+        },
+        {
+          "id": "ga-spatial",
+          "name": "Spatial Aptitude"
+        }
+      ]
+    }
+  ]
+}

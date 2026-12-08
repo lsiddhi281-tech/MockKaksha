@@ -1,0 +1,180 @@
+{
+  "branch": "DA",
+  "name": "Data Science and Artificial Intelligence",
+  "subjects": [
+    {
+      "id": "ps",
+      "name": "Probability and Statistics",
+      "topics": [
+        {
+          "id": "ps-count",
+          "name": "Counting: permutations and combinations"
+        },
+        {
+          "id": "ps-prob",
+          "name": "Probability axioms, conditional probability and Bayes theorem"
+        },
+        {
+          "id": "ps-rv",
+          "name": "Random variables and distributions"
+        },
+        {
+          "id": "ps-stats",
+          "name": "Mean, median, mode, standard deviation, correlation and covariance"
+        },
+        {
+          "id": "ps-clt",
+          "name": "Central limit theorem, confidence intervals and hypothesis tests"
+        }
+      ]
+    },
+    {
+      "id": "la",
+      "name": "Linear Algebra",
+      "topics": [
+        {
+          "id": "la-vs",
+          "name": "Vector spaces, subspaces and linear independence"
+        },
+        {
+          "id": "la-mat",
+          "name": "Matrices and their special types"
+        },
+        {
+          "id": "la-sys",
+          "name": "Systems of linear equations and Gaussian elimination"
+        },
+        {
+          "id": "la-eig",
+          "name": "Eigenvalues, eigenvectors, determinant, rank and nullity"
+        },
+        {
+          "id": "la-proj",
+          "name": "Projections and quadratic forms"
+        },
+        {
+          "id": "la-dec",
+          "name": "LU and singular value decomposition"
+        }
+      ]
+    },
+    {
+      "id": "co",
+      "name": "Calculus and Optimization",
+      "topics": [
+        {
+          "id": "co-lim",
+          "name": "Limits, continuity and differentiability"
+        },
+        {
+          "id": "co-taylor",
+          "name": "Taylor series"
+        },
+        {
+          "id": "co-opt",
+          "name": "Maxima, minima and single-variable optimization"
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "name": "Programming, Data Structures and Algorithms",
+      "topics": [
+        {
+          "id": "dsa-py",
+          "name": "Programming in Python"
+        },
+        {
+          "id": "dsa-ds",
+          "name": "Stacks, queues, linked lists, trees and hash tables"
+        },
+        {
+          "id": "dsa-search",
+          "name": "Searching and basic sorting"
+        },
+        {
+          "id": "dsa-dc",
+          "name": "Divide and conquer: mergesort and quicksort"
+        },
+        {
+          "id": "dsa-graph",
+          "name": "Graph theory, traversals and shortest path"
+        }
+      ]
+    },
+    {
+      "id": "dbw",
+      "name": "Database Management and Warehousing",
+      "topics": [
+        {
+          "id": "dbw-er",
+          "name": "ER-model and relational model"
+        },
+        {
+          "id": "dbw-sql",
+          "name": "Relational algebra, tuple calculus and SQL"
+        },
+        {
+          "id": "dbw-norm",
+          "name": "Integrity constraints, normal forms, file organization and indexing"
+        },
+        {
+          "id": "dbw-prep",
+          "name": "Data transformation: normalization, discretization, sampling, compression"
+        },
+        {
+          "id": "dbw-dw",
+          "name": "Data warehouse modelling"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "topics": [
+        {
+          "id": "ml-reg",
+          "name": "Regression: simple, multiple and ridge"
+        },
+        {
+          "id": "ml-cls",
+          "name": "Classification: logistic regression, kNN, naive Bayes, LDA, SVM, decision trees"
+        },
+        {
+          "id": "ml-eval",
+          "name": "Bias-variance trade-off and cross-validation"
+        },
+        {
+          "id": "ml-nn",
+          "name": "Multi-layer perceptron and feed-forward networks"
+        },
+        {
+          "id": "ml-clu",
+          "name": "Clustering: k-means, k-medoid, hierarchical"
+        },
+        {
+          "id": "ml-dim",
+          "name": "Dimensionality reduction and PCA"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "topics": [
+        {
+          "id": "ai-search",
+          "name": "Search: informed, uninformed and adversarial"
+        },
+        {
+          "id": "ai-logic",
+          "name": "Propositional and predicate logic"
+        },
+        {
+          "id": "ai-unc",
+          "name": "Reasoning under uncertainty and inference"
+        }
+      ]
+    }
+  ]
+}
