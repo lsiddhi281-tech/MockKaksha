@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Question } from '@/lib/schema';
 import { ExamProvider, useExam } from './ExamProvider';
 import { statusOf } from './examState';
@@ -60,7 +60,15 @@ function DemoBody({ questions, subjectNames }: { questions: Question[]; subjectN
 }
 
 export default function ExamDemo({ questions, subjectNames }: { questions: Question[]; subjectNames: Record<string, string> }) {
-  const [endsAt] = useState(() => Date.now() + 180 * 60 * 1000); // 3 hours from now
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+
+  // Read the clock only in the browser, after the page has loaded.
+  useEffect(() => {
+    setEndsAt(Date.now() + 180 * 60 * 1000); // 3 hours from now
+  }, []);
+
+  if (endsAt === null) return <p className="p-6">Loading exam…</p>;
+
   return (
     <ExamProvider attemptId="demo" questionIds={questions.map((x) => x.id)} endsAt={endsAt}>
       <DemoBody questions={questions} subjectNames={subjectNames} />
