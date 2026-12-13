@@ -4,6 +4,7 @@ import Markdown from '@/components/Markdown';
 import type { Question } from '@/lib/schema';
 import type { Answer } from '@/lib/scoring';
 import { useExam } from './ExamProvider';
+import NatKeypad from './NatKeypad';
 
 const TYPE_LABEL = {
   MCQ: 'Multiple Choice Question (MCQ)',
@@ -99,21 +100,25 @@ export default function QuestionView({
       {question.type === 'NAT' && (
         <div>
           <label htmlFor="nat-input" className="mb-1 block text-sm">
-            Your answer (a number)
+            Your answer (use the keypad)
           </label>
           <input
             id="nat-input"
             type="text"
-            inputMode="decimal"
+            readOnly
+            inputMode="none"
             autoComplete="off"
-            className="w-48 rounded border p-2"
+            className="w-60 rounded border p-2 text-lg"
             value={typeof answer === 'string' ? answer : ''}
-            onChange={(e) => setAnswer(e.target.value === '' ? null : e.target.value)}
-            disabled={locked}
           />
           {question.nat && (
             <p className="mt-1 text-xs opacity-70">Give the answer to {question.nat.decimals} decimal places.</p>
           )}
+          <NatKeypad
+            value={typeof answer === 'string' ? answer : ''}
+            disabled={locked}
+            onChange={(next) => setAnswer(next === '' ? null : next)}
+          />
         </div>
       )}
     </section>

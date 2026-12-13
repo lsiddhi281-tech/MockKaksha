@@ -2,10 +2,12 @@
 
 import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from 'react';
 import { createInitialState, reducer, type Action, type ExamState } from './examState';
+import { usePersistence } from './usePersistence';
 
 interface ExamContextValue {
   state: ExamState;
   dispatch: Dispatch<Action>;
+  saveFailed: boolean; // true when this device could not save progress
 }
 
 const ExamContext = createContext<ExamContextValue | null>(null);
@@ -24,7 +26,13 @@ export function ExamProvider({
   const [state, dispatch] = useReducer(reducer, { attemptId, questionIds, endsAt }, (init) =>
     createInitialState(init.attemptId, init.questionIds, init.endsAt),
   );
-  return <ExamContext.Provider value={{ state, dispatch }}>{children}</ExamContext.Provider>;
+  const { ready, saveFailed } = usePersistence(state, dispatch);
+
+  return (
+    <ExamContext.Provider value={{ state, dispatch, saveFailed }}>
+      {ready ? children : <p className="p-6">Restoring your progress…</p>}
+    </ExamContext.Provider>
+  );
 }
 
 // Any component inside <ExamProvider> can call this to read the state or send actions.
