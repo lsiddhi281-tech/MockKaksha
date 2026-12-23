@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useReducer, type Dispatch, type ReactNode } from 'react';
 import { createInitialState, reducer, type Action, type ExamState } from './examState';
 import { usePersistence } from './usePersistence';
 
@@ -27,6 +27,11 @@ export function ExamProvider({
     createInitialState(init.attemptId, init.questionIds, init.endsAt),
   );
   const { ready, saveFailed } = usePersistence(state, dispatch);
+
+  // Start the stopwatch for question 1 once the saved progress (if any) has been restored.
+  useEffect(() => {
+    if (ready) dispatch({ type: 'enter', now: Date.now() });
+  }, [ready]);
 
   return (
     <ExamContext.Provider value={{ state, dispatch, saveFailed }}>

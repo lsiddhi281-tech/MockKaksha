@@ -20,7 +20,7 @@ export function parseSaved(raw: string | null, attemptId: string, questionIds: s
   }
   if (!isRecord(data)) return null;
 
-  const { attemptId: id, questionIds: ids, current, answers, visited, marked, endsAt, submitted } = data;
+  const { attemptId: id, questionIds: ids, current, answers, visited, marked, endsAt, submitted, timeSpent, enteredAt } = data;
   if (id !== attemptId) return null;
   if (!Array.isArray(ids) || ids.length !== questionIds.length || ids.some((x, i) => x !== questionIds[i])) return null;
   if (typeof current !== 'number' || !Number.isInteger(current) || current < 0 || current >= questionIds.length) return null;
@@ -29,6 +29,13 @@ export function parseSaved(raw: string | null, attemptId: string, questionIds: s
   if (!isRecord(marked) || !Object.values(marked).every((v) => typeof v === 'boolean')) return null;
   if (typeof endsAt !== 'number' || !Number.isFinite(endsAt)) return null;
   if (typeof submitted !== 'boolean') return null;
+  // Tests saved before timing was added have no timing fields: they get empty ones.
+  if (timeSpent !== undefined && (!isRecord(timeSpent) || !Object.values(timeSpent).every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0))) return null;
+  if (enteredAt !== undefined && (typeof enteredAt !== 'number' || !Number.isFinite(enteredAt) || enteredAt < 0)) return null;
 
-  return data as unknown as ExamState;
+  return {
+    ...(data as unknown as ExamState),
+    timeSpent: (timeSpent as Record<string, number> | undefined) ?? {},
+    enteredAt: (enteredAt as number | undefined) ?? 0,
+  };
 }

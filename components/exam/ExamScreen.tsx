@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import ResultReport from '@/components/result/ResultReport';
 import type { Question } from '@/lib/schema';
 import ActionBar from './ActionBar';
 import Calculator from './Calculator';
 import { useExam } from './ExamProvider';
 import Palette from './Palette';
 import QuestionView from './QuestionView';
-import ResultPreview from './ResultPreview';
 import SectionTabs from './SectionTabs';
 import Sheet from './Sheet';
 import SubmitDialog from './SubmitDialog';
@@ -20,10 +20,14 @@ export default function ExamScreen({
   questions,
   subjectNames,
   paperName,
+  topicNames = {},
+  branch = 'CS',
 }: {
   questions: Question[];
   subjectNames: Record<string, string>;
   paperName: string;
+  topicNames?: Record<string, string>;
+  branch?: 'CS' | 'DA';
 }) {
   const { state, dispatch, saveFailed } = useExam();
   const [submitOpen, setSubmitOpen] = useState(false);
@@ -44,7 +48,16 @@ export default function ExamScreen({
   if (state.submitted) {
     return (
       <div className="mx-auto max-w-4xl p-4 md:p-6">
-        <ResultPreview questions={questions} answers={state.answers} subjectNames={subjectNames} />
+        <ResultReport
+          questions={questions}
+          answers={state.answers}
+          marked={state.marked}
+          timeSpent={state.timeSpent}
+          subjectNames={subjectNames}
+          topicNames={topicNames}
+          paperName={paperName}
+          branch={branch}
+        />
       </div>
     );
   }
@@ -133,7 +146,7 @@ export default function ExamScreen({
         timeLeft={timeLeft}
         paperName={paperName}
         onCancel={() => setSubmitOpen(false)}
-        onConfirm={() => dispatch({ type: 'submit' })}
+        onConfirm={() => dispatch({ type: 'submit', now: Date.now() })}
       />
     </div>
   );

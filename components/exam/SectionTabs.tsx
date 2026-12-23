@@ -23,7 +23,7 @@ export default function SectionTabs({
             key={s.key}
             type="button"
             aria-current={active ? 'true' : undefined}
-            onClick={() => dispatch({ type: 'goto', index: s.indexes[0] })}
+            onClick={() => dispatch({ type: 'goto', index: s.indexes[0], now: Date.now() })}
             className={`min-h-11 rounded border px-4 text-sm font-semibold ${active ? 'bg-blue-700 text-white' : ''}`}
           >
             {sectionLabel(s.key, paperName)}

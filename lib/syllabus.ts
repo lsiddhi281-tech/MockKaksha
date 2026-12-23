@@ -24,6 +24,13 @@ export function subjectNameMap(s: Syllabi): Record<string, string> {
   return out;
 }
 
+// topic id -> topic name, for every branch and General Aptitude
+export function topicNameMap(s: Syllabi): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const file of [s.CS, s.DA, s.GA]) for (const sub of file.subjects) for (const t of sub.topics) out[t.id] = t.name;
+  return out;
+}
+
 export function buildCatalog(s: Syllabi): Catalog {
   const topicsOf = (f: SyllabusFile) => Object.fromEntries(f.subjects.map((sub) => [sub.id, sub.topics.map((t) => t.id)]));
   return { CS: { ...topicsOf(s.CS), ...topicsOf(s.GA) }, DA: { ...topicsOf(s.DA), ...topicsOf(s.GA) } };

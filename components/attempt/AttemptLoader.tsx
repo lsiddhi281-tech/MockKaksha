@@ -36,10 +36,12 @@ function Message({ title, children }: { title: string; children: string }) {
 export default function AttemptLoader({
   questions,
   subjectNames,
+  topicNames,
   paperNames,
 }: {
   questions: Question[];
   subjectNames: Record<string, string>;
+  topicNames: Record<string, string>;
   paperNames: Record<'CS' | 'DA', string>;
 }) {
   const params = useParams<{ id: string }>();
@@ -85,7 +87,13 @@ export default function AttemptLoader({
   const { meta } = load;
   return (
     <ExamProvider key={meta.id} attemptId={meta.id} questionIds={meta.questionIds} endsAt={meta.endsAt}>
-      <ExamScreen questions={load.questions} subjectNames={subjectNames} paperName={paperNames[meta.branch]} />
+      <ExamScreen
+        questions={load.questions}
+        subjectNames={subjectNames}
+        topicNames={topicNames}
+        paperName={paperNames[meta.branch]}
+        branch={meta.branch}
+      />
     </ExamProvider>
   );
 }

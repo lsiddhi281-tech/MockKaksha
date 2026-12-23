@@ -7,7 +7,7 @@ import { useCountdown } from './useCountdown';
 
 export default function Timer() {
   const { state, dispatch } = useExam();
-  const onEnd = useCallback(() => dispatch({ type: 'submit' }), [dispatch]); // Day 6 adds the full submit flow
+  const onEnd = useCallback(() => dispatch({ type: 'submit', now: Date.now() }), [dispatch]); // Day 6 adds the full submit flow
   const left = useCountdown(state.endsAt, onEnd);
   const shown = useRef<number[]>([]);
   const [banner, setBanner] = useState<string | null>(null);

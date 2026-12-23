@@ -19,7 +19,7 @@ export default function ActionBar({ total }: { total: number }) {
         disabled={locked}
         onClick={() => {
           dispatch({ type: 'mark', id, value: false });
-          dispatch({ type: 'goto', index: next });
+          dispatch({ type: 'goto', index: next, now: Date.now() });
         }}
       >
         Save and next
@@ -30,7 +30,7 @@ export default function ActionBar({ total }: { total: number }) {
         disabled={locked}
         onClick={() => {
           dispatch({ type: 'mark', id, value: true });
-          dispatch({ type: 'goto', index: next });
+          dispatch({ type: 'goto', index: next, now: Date.now() });
         }}
       >
         Mark for review and next
@@ -42,7 +42,7 @@ export default function ActionBar({ total }: { total: number }) {
         type="button"
         className={btn}
         disabled={state.current === 0}
-        onClick={() => dispatch({ type: 'goto', index: state.current - 1 })}
+        onClick={() => dispatch({ type: 'goto', index: state.current - 1, now: Date.now() })}
       >
         Previous
       </button>

@@ -60,7 +60,7 @@ const PaletteButton = memo(function PaletteButton({
 export default function Palette({ indexes, sectionName }: { indexes: number[]; sectionName: string }) {
   const { state, dispatch } = useExam();
   const gridRef = useRef<HTMLDivElement>(null);
-  const select = useCallback((i: number) => dispatch({ type: 'goto', index: i }), [dispatch]);
+  const select = useCallback((i: number) => dispatch({ type: 'goto', index: i, now: Date.now() }), [dispatch]);
   const counts = countStatuses(state, indexes);
 
   // Arrow keys move between palette buttons. Enter or Space opens the focused question.
