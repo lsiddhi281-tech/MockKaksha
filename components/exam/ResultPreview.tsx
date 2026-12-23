@@ -1,14 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo } from 'react';
 import type { Question } from '@/lib/schema';
 import { scorePaper, summarise, type Answer } from '@/lib/scoring';
-
-
-import Link from 'next/link';
-import { useExam } from './ExamProvider';
-import { storageKey } from './persist';
-
 
 // A temporary result screen. The full report (time per question, weak topics, answer review)
 // is built on Days 9 and 10.
@@ -24,23 +19,6 @@ export default function ResultPreview({
   const score = useMemo(() => scorePaper(questions, answers), [questions, answers]);
   const groups = useMemo(() => Object.values(summarise(score).bySubject), [score]);
   const th = 'px-2 py-1 text-right';
-
-
-
-  const { state } = useExam();
-const startNew = () => {
-  try {
-    window.localStorage.removeItem(storageKey(state.attemptId));
-  } catch {
-    /* nothing to clear */
-  }
-  window.location.reload();
-};
-
-
-
-
-
 
   return (
     <section aria-labelledby="result-title" className="space-y-4">
@@ -87,14 +65,14 @@ const startNew = () => {
         </table>
       </div>
       <div className="flex flex-wrap gap-3">
-  <Link href="/" className="inline-flex min-h-11 items-center rounded border px-4 font-semibold">
-    Back to home
-  </Link>
-  <button type="button" onClick={startNew} className="min-h-11 rounded bg-blue-700 px-4 font-semibold text-white">
-    Start a new test
-  </button>
-</div>
-<p className="text-xs opacity-70">Temporary preview. The full report comes on Days 9 and 10.</p>    
-</section>
+        <Link href="/" className="inline-flex min-h-11 items-center rounded border px-4 font-semibold">
+          Back to home
+        </Link>
+        <Link href="/practice" className="inline-flex min-h-11 items-center rounded bg-blue-700 px-4 font-semibold text-white">
+          New practice test
+        </Link>
+      </div>
+      <p className="text-xs opacity-70">Temporary preview. The full report comes on Days 9 and 10.</p>
+    </section>
   );
 }
