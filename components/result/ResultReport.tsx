@@ -74,6 +74,7 @@ export default function ResultReport({
   topicNames,
   paperName,
   branch,
+  onReport,
 }: {
   questions: Question[];
   answers: Record<string, Answer>;
@@ -83,6 +84,7 @@ export default function ResultReport({
   topicNames: Record<string, string>;
   paperName: string;
   branch: 'CS' | 'DA';
+  onReport?: (questionId: string, message: string) => Promise<boolean>;
 }) {
   const r = useMemo(() => buildResult({ questions, answers, marked, timeSpent }), [questions, answers, marked, timeSpent]);
   const subjectName = (k: string) => subjectNames[k] ?? k;
@@ -233,7 +235,7 @@ export default function ResultReport({
         <h2 id="review-title" className="mb-3 text-lg font-bold">
           Review your answers
         </h2>
-        <ReviewList questions={questions} rows={r.perQuestion} subjectNames={subjectNames} topicNames={topicNames} />
+        <ReviewList questions={questions} rows={r.perQuestion} subjectNames={subjectNames} topicNames={topicNames} onReport={onReport} />
       </section>
 
       <nav aria-label="What next" className="flex flex-wrap gap-3 border-t pt-6">

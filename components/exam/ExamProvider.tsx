@@ -2,15 +2,19 @@
 
 import { createContext, useContext, useEffect, useReducer, type Dispatch, type ReactNode } from 'react';
 import { createInitialState, reducer, type Action, type ExamState } from './examState';
+import type { SyncStatus } from './syncEngine';
 import { usePersistence } from './usePersistence';
 
-interface ExamContextValue {
+export interface ExamContextValue {
   state: ExamState;
   dispatch: Dispatch<Action>;
-  saveFailed: boolean; // true when this device could not save progress
+  saveFailed: boolean; // true when progress could not be saved (on this device, or to the server)
+  clockOffset: number; // server time minus this device's time, in milliseconds (0 when there is no server)
+  syncStatus?: SyncStatus; // only set when the test is saved to the server
+  retrySync?: () => void; // start saving again, for example after logging in again
 }
 
-const ExamContext = createContext<ExamContextValue | null>(null);
+export const ExamContext = createContext<ExamContextValue | null>(null);
 
 export function ExamProvider({
   attemptId,
@@ -34,7 +38,7 @@ export function ExamProvider({
   }, [ready]);
 
   return (
-    <ExamContext.Provider value={{ state, dispatch, saveFailed }}>
+    <ExamContext.Provider value={{ state, dispatch, saveFailed, clockOffset: 0 }}>
       {ready ? children : <p className="p-6">Restoring your progress…</p>}
     </ExamContext.Provider>
   );

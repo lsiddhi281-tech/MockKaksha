@@ -5,6 +5,7 @@ import { filterPool, toPoolQuestion } from '@/lib/builder';
 import { parsePracticeParams, practiceToQuery } from '@/lib/practiceParams';
 import { loadAllQuestions } from '@/lib/questions';
 import { buildCatalog, loadSyllabi, subjectNameMap } from '@/lib/syllabus';
+import { practiceTitle } from '@/lib/titles';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -24,19 +25,13 @@ async function PracticeStartContent({ searchParams }: { searchParams: SearchPara
   const pool = loadAllQuestions().map(toPoolQuestion);
   const filters = { ...state };
   const available = filterPool(pool, filters).length;
-
-  const what =
-    state.subjects.length > 0
-      ? state.subjects.map((s) => names[s] ?? s).join(', ')
-      : `${syllabi[state.branch].name}, all subjects`;
-  const title = `Practice: ${what}${state.difficulty !== 'any' ? ` (${state.difficulty})` : ''}`;
-
+  const title = practiceTitle(filters, names, syllabi[state.branch].name);
   return (
     <main className="mx-auto max-w-3xl space-y-4 p-4 md:p-6">
       <Link href={`/practice?${practiceToQuery(state)}`} className="inline-flex min-h-11 items-center text-sm underline">
         ← Change your choices
       </Link>
-      <StartPanel plan={{ kind: 'practice', title, filters, available }} pool={pool} subjectNames={names} />
+      <StartPanel plan={{ kind: 'practice', title, filters, available }} subjectNames={names} />
     </main>
   );
 }

@@ -6,9 +6,9 @@ import { formatTime, isLow, nextWarning } from './timerLogic';
 import { useCountdown } from './useCountdown';
 
 export default function Timer() {
-  const { state, dispatch } = useExam();
+  const { state, dispatch, clockOffset } = useExam();
   const onEnd = useCallback(() => dispatch({ type: 'submit', now: Date.now() }), [dispatch]); // Day 6 adds the full submit flow
-  const left = useCountdown(state.endsAt, onEnd);
+  const left = useCountdown(state.endsAt, onEnd, clockOffset);
   const shown = useRef<number[]>([]);
   const [banner, setBanner] = useState<string | null>(null);
 

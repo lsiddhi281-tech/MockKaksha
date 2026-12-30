@@ -1,0 +1,17 @@
+import { getAttemptView } from '@/lib/server/attemptService';
+import { getUser } from '@/lib/server/auth';
+import { makeDeps } from '@/lib/server/deps';
+import { UUID, json, respond, serverError } from '@/lib/server/http';
+
+// Open a test: its questions (without answers) and the saved progress.
+export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await ctx.params;
+    if (!UUID.test(id)) return json({ error: 'not_found' }, 404);
+    const user = await getUser();
+    if (!user) return json({ error: 'unauthorized' }, 401);
+    return respond(await getAttemptView(makeDeps(), user.id, id));
+  } catch (e) {
+    return serverError(e);
+  }
+}

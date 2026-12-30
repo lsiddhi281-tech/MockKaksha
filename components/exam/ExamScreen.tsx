@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import ResultReport from '@/components/result/ResultReport';
-import type { Question } from '@/lib/schema';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { PublicQuestion } from '@/lib/publicQuestion';
 import ActionBar from './ActionBar';
 import Calculator from './Calculator';
 import { useExam } from './ExamProvider';
@@ -20,16 +19,14 @@ export default function ExamScreen({
   questions,
   subjectNames,
   paperName,
-  topicNames = {},
-  branch = 'CS',
+  resultSlot,
 }: {
-  questions: Question[];
+  questions: PublicQuestion[];
   subjectNames: Record<string, string>;
   paperName: string;
-  topicNames?: Record<string, string>;
-  branch?: 'CS' | 'DA';
+  resultSlot?: ReactNode; // what to show once the test is submitted
 }) {
-  const { state, dispatch, saveFailed } = useExam();
+  const { state, dispatch, saveFailed, clockOffset, syncStatus, retrySync } = useExam();
   const [submitOpen, setSubmitOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
@@ -46,20 +43,7 @@ export default function ExamScreen({
   }, [state.submitted]);
 
   if (state.submitted) {
-    return (
-      <div className="mx-auto max-w-4xl p-4 md:p-6">
-        <ResultReport
-          questions={questions}
-          answers={state.answers}
-          marked={state.marked}
-          timeSpent={state.timeSpent}
-          subjectNames={subjectNames}
-          topicNames={topicNames}
-          paperName={paperName}
-          branch={branch}
-        />
-      </div>
-    );
+    return <div className="mx-auto max-w-4xl p-4 md:p-6">{resultSlot ?? <p>Your test has been submitted.</p>}</div>;
   }
 
   const q = questions[state.current];
@@ -67,7 +51,7 @@ export default function ExamScreen({
   const activeName = sectionLabel(active.key, paperName);
 
   const openSubmit = () => {
-    setTimeLeft(formatTime(remainingMs(state.endsAt, Date.now()))); // read the clock on click, never while rendering
+    setTimeLeft(formatTime(remainingMs(state.endsAt, Date.now() + clockOffset))); // read the clock on click, never while rendering
     setSubmitOpen(true);
   };
   const { rows, total } = submitSummary(state, sections);
@@ -88,13 +72,43 @@ export default function ExamScreen({
           >
             Submit test
           </button>
-          <Timer />
+          <div>
+            <Timer />
+            {(syncStatus === 'saving' || syncStatus === 'saved') && (
+              <p className="mt-1 text-right text-xs opacity-70" aria-live="polite">
+                {syncStatus === 'saving' ? 'Saving…' : 'Saved'}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      {saveFailed && (
+      {syncStatus === undefined && saveFailed && (
         <p role="alert" className="rounded bg-amber-200 p-2 text-sm text-amber-950">
           Progress is not being saved on this device. Please do not close or refresh this page.
+        </p>
+      )}
+      {syncStatus === 'offline' && (
+        <p role="alert" className="rounded bg-amber-200 p-2 text-sm text-amber-950">
+          You seem to be offline. Your latest answers are not saved yet. Keep this page open and we will keep trying.
+        </p>
+      )}
+      {syncStatus === 'signedOut' && (
+        <p role="alert" className="rounded bg-amber-200 p-2 text-sm text-amber-950">
+          You were signed out, so your answers are not being saved.{' '}
+          <a className="underline" href="/login" target="_blank" rel="noreferrer">
+            Log in again in a new tab
+          </a>
+          , then{' '}
+          <button type="button" className="underline" onClick={retrySync}>
+            save now
+          </button>
+          . Your answers are still on this page.
+        </p>
+      )}
+      {syncStatus === 'closed' && (
+        <p role="alert" className="rounded bg-blue-100 p-2 text-sm text-blue-950">
+          This test has ended. Loading your result…
         </p>
       )}
 

@@ -21,7 +21,7 @@ async function MockContent({ params }: { params: Promise<{ branch: string }> }) 
   const { branch } = await params;
   let blueprint: Blueprint;
   try {
-    blueprint = loadBlueprint(`${branch}-full`); // only plain lowercase names are accepted
+    blueprint = loadBlueprint(`${branch}-full`);
   } catch {
     notFound();
   }
@@ -36,7 +36,6 @@ async function MockContent({ params }: { params: Promise<{ branch: string }> }) 
       </Link>
       <StartPanel
         plan={{ kind: 'mock', title: `${syllabi[blueprint.branch].name}: full mock`, branch: blueprint.branch, blueprint, missing }}
-        pool={pool}
         subjectNames={subjectNameMap(syllabi)}
       />
     </main>

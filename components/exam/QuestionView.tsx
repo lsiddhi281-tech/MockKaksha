@@ -1,7 +1,7 @@
 'use client';
 
 import Markdown from '@/components/Markdown';
-import type { Question } from '@/lib/schema';
+import type { PublicQuestion } from '@/lib/publicQuestion';
 import type { Answer } from '@/lib/scoring';
 import { useExam } from './ExamProvider';
 import NatKeypad from './NatKeypad';
@@ -12,7 +12,7 @@ const TYPE_LABEL = {
   NAT: 'Numerical Answer Type (NAT)',
 } as const;
 
-function markingNote(q: Question): string {
+function markingNote(q: PublicQuestion): string {
   if (q.type === 'MCQ') return `Negative marking: ${q.marks === 1 ? '1/3' : '2/3'} mark for a wrong answer`;
   if (q.type === 'MSQ') return 'No negative marking. Select all correct options; there are no partial marks';
   return 'No negative marking';
@@ -24,7 +24,7 @@ export default function QuestionView({
   total,
   sectionName,
 }: {
-  question: Question;
+  question: PublicQuestion;
   number: number;
   total: number;
   sectionName: string;
@@ -111,8 +111,8 @@ export default function QuestionView({
             className="w-60 rounded border p-2 text-lg"
             value={typeof answer === 'string' ? answer : ''}
           />
-          {question.nat && (
-            <p className="mt-1 text-xs opacity-70">Give the answer to {question.nat.decimals} decimal places.</p>
+          {question.natDecimals !== undefined && (
+            <p className="mt-1 text-xs opacity-70">Give the answer to {question.natDecimals} decimal places.</p>
           )}
           <NatKeypad
             value={typeof answer === 'string' ? answer : ''}

@@ -2,11 +2,10 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { buildMeta, collectSeen, listMetas, newAttemptId, saveMeta } from '@/lib/attempts';
+import { apiSend } from '@/lib/client/api';
 import type { BankRow } from '@/lib/bankStatus';
 import { blueprintTotals, type Blueprint } from '@/lib/blueprint';
-import { buildMock, buildPractice, durationMinutes, type PoolQuestion, type PracticeFilters } from '@/lib/builder';
-import { newSeed } from '@/lib/rng';
+import type { PracticeFilters } from '@/lib/builder';
 
 export type StartPlan =
   | { kind: 'mock'; title: string; branch: 'CS' | 'DA'; blueprint: Blueprint; missing: BankRow[] }
@@ -14,15 +13,7 @@ export type StartPlan =
 
 // The instructions page that comes before every test. The test is only built, and its clock only
 // starts, when the student presses Start.
-export default function StartPanel({
-  plan,
-  pool,
-  subjectNames,
-}: {
-  plan: StartPlan;
-  pool: PoolQuestion[];
-  subjectNames: Record<string, string>;
-}) {
+export default function StartPanel({ plan, subjectNames }: { plan: StartPlan; subjectNames: Record<string, string> }) {
   const router = useRouter();
   const [read, setRead] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -31,53 +22,29 @@ export default function StartPanel({
   const blocked = plan.kind === 'mock' ? plan.missing.length > 0 : plan.available === 0;
   const totals = plan.kind === 'mock' ? blueprintTotals(plan.blueprint) : null;
 
-  const start = () => {
+  const start = async () => {
     setError(null);
     setStarting(true);
-    try {
-      const seed = newSeed();
-      const id = newAttemptId();
-      const now = Date.now();
-      const seen = collectSeen(listMetas(window.localStorage));
-      const result =
-        plan.kind === 'mock'
-          ? buildMock(plan.blueprint, pool, seed, { seen })
-          : buildPractice(plan.filters, pool, seed, seen);
+    const body =
+      plan.kind === 'mock'
+        ? { kind: 'mock', blueprintId: plan.blueprint.id }
+        : { kind: 'practice', filters: plan.filters };
+    const res = await apiSend<{ id: string }>('POST', '/api/attempts', body);
 
-      if (result.questionIds.length === 0 || (plan.kind === 'mock' && result.warnings.length > 0)) {
-        setError('This test could not be built from the current question bank. Please try again later.');
-        setStarting(false);
-        return;
-      }
-
-      const byId = new Map(pool.map((q) => [q.id, q]));
-      const minutes =
-        plan.kind === 'mock'
-          ? plan.blueprint.durationMinutes
-          : durationMinutes(result.questionIds.map((qid) => byId.get(qid)!));
-
-      const meta = buildMeta({
-        id,
-        now,
-        mode: plan.kind,
-        title: plan.title,
-        branch: plan.kind === 'mock' ? plan.branch : plan.filters.branch,
-        blueprintId: plan.kind === 'mock' ? plan.blueprint.id : null,
-        seed,
-        questionIds: result.questionIds,
-        durationMinutes: minutes,
-        warnings: result.warnings,
-      });
-      if (!saveMeta(window.localStorage, meta)) {
-        setError('This browser would not let us save your test. Turn off private browsing and try again.');
-        setStarting(false);
-        return;
-      }
-      router.push(`/attempt/${id}`);
-    } catch {
-      setError('Something went wrong while starting the test. Please try again.');
-      setStarting(false);
+    if (res.status === 401) {
+      // Not logged in: go to the login page, and come back here afterwards.
+      router.push(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+      return;
     }
+    if (res.ok && res.data?.id) {
+      router.push(`/attempt/${res.data.id}`);
+      return;
+    }
+    setStarting(false);
+    if (res.status === 429) setError('You have started a lot of tests in the last hour. Please wait a little and try again.');
+    else if (res.status === 503) setError('This test cannot be built yet: the question bank does not have enough questions for it.');
+    else if (res.status === 0) setError('Could not reach the server. Check your internet connection and try again.');
+    else setError('Something went wrong while starting the test. Please try again.');
   };
 
   return (
@@ -146,7 +113,7 @@ export default function StartPanel({
             The question palette uses: grey square = not visited, red square = not answered, green square = answered, purple circle =
             marked for review, purple circle with a tick = answered and marked for review.
           </li>
-          <li>An on-screen scientific calculator is available. Your answers are saved on this device as you go.</li>
+          <li>An on-screen scientific calculator is available. Your answers are saved to your account as you go, so you can continue on another device if needed.</li>
         </ul>
       </div>
 
@@ -160,6 +127,8 @@ export default function StartPanel({
           {error}
         </p>
       )}
+
+      <p className="text-sm opacity-80">You need to be logged in to start. If you are not, we will take you to the login page and bring you back here.</p>
 
       <button
         type="button"

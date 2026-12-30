@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import ResumeList from '@/components/home/ResumeList';
+import { Suspense } from 'react';
+import UserBar from '@/components/home/UserBar';
 import { bankStatus } from '@/lib/bankStatus';
 import { listBlueprints } from '@/lib/blueprintFiles';
 import { toPoolQuestion } from '@/lib/builder';
@@ -18,7 +19,12 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-3xl p-4 md:p-6">
       <h1 className="text-3xl font-bold">MockKaksha</h1>
-      <p className="mb-8 mt-1 opacity-80">GATE mock tests that feel like the real exam.</p>
+      <p className="mt-1 opacity-80">GATE mock tests that feel like the real exam.</p>
+      <div className="mt-3 min-h-11">
+        <Suspense fallback={null}>
+          <UserBar />
+        </Suspense>
+      </div>
 
       <section aria-labelledby="mocks-title">
         <h2 id="mocks-title" className="mb-3 text-lg font-bold">
@@ -53,7 +59,6 @@ export default function Home() {
         </Link>
       </section>
 
-      <ResumeList />
     </main>
   );
 }

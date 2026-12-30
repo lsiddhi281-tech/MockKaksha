@@ -25,17 +25,31 @@ const STATUS = {
   unattempted: { symbol: '–', label: 'Not attempted', border: 'border-l-gray-400', text: 'opacity-80' },
 } as const;
 
-function ReviewItem({ q, r, subjectName, topicName }: { q: Question; r: QuestionResult; subjectName: string; topicName: string }) {
+type ReportFn = (questionId: string, message: string) => Promise<boolean>;
+
+function ReviewItem({
+  q,
+  r,
+  subjectName,
+  topicName,
+  onReport,
+}: {
+  q: Question;
+  r: QuestionResult;
+  subjectName: string;
+  topicName: string;
+  onReport?: ReportFn;
+}) {
   const st = STATUS[r.status];
   const mine = Array.isArray(r.yourAnswer) ? r.yourAnswer : [];
   const [reporting, setReporting] = useState(false);
   const [text, setText] = useState('');
   const [sent, setSent] = useState<'idle' | 'ok' | 'fail'>('idle');
 
-  const submitReport = () => {
+  const submitReport = async () => {
     let ok = false;
     try {
-      ok = addReport(window.localStorage, q.id, text, Date.now());
+      ok = onReport ? await onReport(q.id, text) : addReport(window.localStorage, q.id, text, Date.now());
     } catch {
       ok = false;
     }
@@ -168,11 +182,13 @@ export default function ReviewList({
   rows,
   subjectNames,
   topicNames,
+  onReport,
 }: {
   questions: Question[];
   rows: QuestionResult[];
   subjectNames: Record<string, string>;
   topicNames: Record<string, string>;
+  onReport?: ReportFn;
 }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [shown, setShown] = useState(PAGE);
@@ -218,6 +234,7 @@ export default function ReviewList({
             r={r}
             subjectName={subjectNames[r.subject] ?? r.subject}
             topicName={topicNames[r.topic] ?? r.topic}
+            onReport={onReport}
           />
         ))}
       </ol>
